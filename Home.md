@@ -3,7 +3,7 @@
 This is a wiki describing many of our coding standards, styles and conventions.  This repository is also home to a few of our visual studio project templates, item templates, and code snippets.
 
 * [Usage](#usage)
-* [Javascript](#javascript)
+* [Javascript](https://github.com/VMInnovations/standards-styles-conventions/wiki/Javascript)
 
 
 ## Usage
