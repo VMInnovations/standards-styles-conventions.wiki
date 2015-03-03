@@ -16,4 +16,3 @@ This repository is primarily for reference.  It is a description of how we like 
 
 ![Code Snippet Manager](http://i.imgur.com/Vn2diBE.png)
 
-## Javascript
