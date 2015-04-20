@@ -23,7 +23,7 @@ While we like to keep our code base modular and believe in strong separation of 
 ```
 The idea behind our the structure of our vm.js file and the folder of "add-ins" is how we namespace our global modules.  vm.js at its most basic just creates the initial namespace `var vm = vm || {};`.  All other modules are then attached to the _vm_ namespace and will be referrenced throughout the application as `vm.module-name.doSomething()`.
 
-The plugins are NOT attached to our namespaced and are referenced off of the global namespace.
+The plugins are NOT attached to our namespaced and are referenced on the global namespace.
 
 ## Libraries
 
