@@ -8,7 +8,40 @@ The most common practice we like to follow is the **self-executing-anonymous-fun
   // code scoped to this file only
 })();
 ```
+
 We practice to make sure we are not attaching random variables and functions to the global scope of the page, ensuring when another team member adds functionality or a new javascript file they can be sure they will not run into any existing functionality.
+
+### View Models
+
+```
+(function(vm, settings) {
+  
+  // (1)
+
+  var ViewModel = function(element) {
+    var self = this;  (2)
+    
+    // properties
+    // (3)
+
+    // computeds
+    // (4)
+
+    // functions
+    // (5)
+
+    // initializer
+    init();  // (6)
+
+    // privates
+    // (7)  
+  };
+  
+  // attach public entities to global namespace
+  vm.ViewModel = ViewModel;
+
+})(window.vm, window.vm.settings)
+```
 
 ## File Structure
 We like to keep ourselves organized for two primary reasons:
