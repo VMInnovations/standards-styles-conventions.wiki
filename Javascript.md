@@ -1,4 +1,16 @@
-## Structure
+## Practices
+We like to layout out our individual javascript files following a few "best practices" widely accepted throughout the community.  
+
+### Self-Executing-Anonymous
+The most common practice we like to follow is the **self-executing-anonymous-function:**
+```
+(function() {
+  // code scoped to this file only
+})();
+```
+We practice to make sure we are not attaching random variables and functions to the global scope of the page, ensuring when another team member adds functionality or a new javascript file they can be sure they will not run into any existing functionality.
+
+## File Structure
 We like to keep ourselves organized for two primary reasons:
 
 1. Speed up development time by knowing where to look for items.
@@ -25,6 +37,30 @@ The idea behind our the structure of our vm.js file and the folder of "add-ins" 
 
 The plugins are NOT attached to our namespaced and are referenced on the global namespace.
 
+### Utilities
+
+
+
+###Page Scripts
+
+We've discussed where to find script files available to all pages throughout our system.  But we also like to follow conventions whenever possible on individual pages.  We do this both at the folder and file structure, opting to create smaller compartmentalized concerns whenever possible (i.e. models, view helpers, data communications).  We then create a file concerned with managing the page and how all components work together using knockoutjs.
+
+```
+├── PageA/
+│   ├── js/
+│   │   ├── page-a.manager.js
+│   │   ├── models/
+│   │   │   ├── user.js
+│   │   │   ├── comment.js
+|   |   |   ├──    ...
+│   │   ├── viewmodels/
+│   │   |   ├── sidemenu.js
+|   |   |   ├──    ...
+│   │   ├── css/
+|   |   |   ├──    ...
+│   ├── Default.aspx
+```
+
 ## Libraries
 
 At VMInnovations we use a number of different plugins throughout our systems, here are a few we find great value in and have made global throughout our entire solution:
@@ -36,5 +72,3 @@ At VMInnovations we use a number of different plugins throughout our systems, he
 * [momentjs](http://momentjs.com/) - An excellent library for dealing with times and dates.  Able to consume .NET serialized dates, and format them in a multitude of ways.
 * [Bootstrap](http://getbootstrap.com/) - We use both the style and javascript components.  We have written our modal-utility plugin discussed later around bootstraps modal css and javascript code.
 * [d3js](http://d3js.org/) - While we don't include all components globally we use d3js extensively for our plotting, graphing, and figure creation.
-
-## Utilities
