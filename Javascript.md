@@ -11,14 +11,14 @@ The most common practice we like to follow is the **self-executing-anonymous-fun
 
 We practice to make sure we are not attaching random variables and functions to the global scope of the page, ensuring when another team member adds functionality or a new javascript file they can be sure they will not run into any existing functionality.
 
-### View Models
+### Models
 
 ```
 (function(vm, settings) {
   
   // (1)
 
-  var ViewModel = function(element) {
+  var Model = function() {
     var self = this;  (2)
     
     // properties
@@ -38,9 +38,33 @@ We practice to make sure we are not attaching random variables and functions to 
   };
   
   // attach public entities to global namespace
-  vm.ViewModel = ViewModel;
+  vm.Model = Model;
 
 })(window.vm, window.vm.settings)
+```
+
+1.  If additional models are only used within this main module there is no reason to create another file and expose them to the global namespace.  This is also an excellent area to write more complicated ko.mapping.fromJS(...)  mappings for your model.
+
+2.  It is a good idea to assign this to self and refer to self rather than this throughout the models functions.
+
+3.  Here is where we like to assign any properties (ko.observables) our model will be displaying.
+
+4.  We believe in more computed properties vs building the correct display in html.  If there is logic in your html remove it and create a computed property for it.
+
+5.  Any public functions needed when interacting with the interface.  (clicks, selecting rows, sorting, etc.)
+
+6.  Code which needs to run on creation.  Some examples include calling ajax services to load needed information or applying bindings when using knockoutjs.
+
+7.  If the interface or managing object does not require direct interaction with the function it should not be accessible.  We like to keep these "private" functions organizationally separate to declutter our code.  A convention we prefer is to name these with the convention `function funcName() { }` rather than the public `self.funcName = function() { }`.
+
+**Note:** When creating a knockout View Model we pass in the element at creation, but like to default to the intended element should one not be present.
+```
+var pageView = new vm.PageView(document.getElementById('pageViewId');
+
+// With the PageView init function containing:
+function init() {
+  element = element || document.getElementById('expectedId'); // where element was passed in the PageView constructor
+}
 ```
 
 ## File Structure
