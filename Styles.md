@@ -10,5 +10,29 @@ Before you start using Sass and all of its great features you need a tool to pro
 
 ### Organization
 
+Our organization of styles is closely related to that of our javascript.  We try to keep well declared and repeated styles global while having individual folders and files for styling each page and module separately.
+
+```
+├── styles/
+|   ├── site.scss                # (1)
+│   ├── layout/                  # (2)
+│   │   ├── _taskbar.scss
+│   │   ├── _header.scss
+|   |   ├──    ...
+│   ├── helpers/                 # (3)
+│   │   ├── _variables.scss
+│   │   ├── _functions.scss
+│   │   ├── _mixins.scss
+|   |   ├──    ...
+```
+
+1. **site.scss:**  This file should not contain any styles itself.  It is simply a mechanism to bring in all other modules and generate one .css file the application will use.  It will consist only of import statements.
+
+2. **layout:**  These files will contain all additional styles for layout elements found throughout the application.  They can be custom elements or overriding bootstrap stylings.
+
+3. **helpers:**  The helpers will not actually generate any styles on their own and will not be included in site.scss.  They are to be pulled into your individual modules discussed below.
+
+### Modules
+
 ### File Structure
 
