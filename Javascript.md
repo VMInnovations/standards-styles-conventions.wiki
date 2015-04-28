@@ -67,7 +67,7 @@ function init() {
 }
 ```
 
-## File Structure
+## Organization
 We like to keep ourselves organized for two primary reasons:
 
 1. Speed up development time by knowing where to look for items.
