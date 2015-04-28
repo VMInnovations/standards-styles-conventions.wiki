@@ -103,6 +103,7 @@ There are just a few conventions we like to follow with our .scss files:
     }
 }
 ```
+The above could be re-factored as below.  This way, when someone wants to change that color, they can adjusted it once and it is reflected throughout.  **Note:** be sure to check the global _variables.scss file first to see if there is a common variable used throughout the site you would like to use instead.
 ```
 $medium-gray: #d3d3d3;
 
