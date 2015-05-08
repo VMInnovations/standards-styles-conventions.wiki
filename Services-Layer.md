@@ -20,4 +20,21 @@ Services are grouped together logically in folders. The folder structure mimics 
 │   │   │   ├── IService.cs
 │   │   │   ├── ServiceImpl.svc.cs
 ```
- 
+
+###Service Organization
+Each service is built following a loose set of guidelines to increase code readability and allow for system wide reporting statistics. Each service is made up of an interface and an implementation of the interface. The following is sample interface:
+```
+using <whatever libraries need to be used />
+
+namespace com.area.Sample
+{
+    [ServiceContract]
+    public interface ISampleService
+    {
+        [OperationContract]
+        [WebInvoke(BodyStyle = WebMessageBodyStyle.Wrapped, Method = "POST", ResponseFormat = WebMessageFormat.Json)]
+        GetSampleDataResponse GetSampleData(GetSampleDataRequest request);
+    }
+}
+
+```
