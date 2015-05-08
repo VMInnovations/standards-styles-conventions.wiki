@@ -75,5 +75,44 @@ namespace area.sample
     }
 }
 ```
+The **ServiceParameterTracer** is a custom library used to collect statistics on service usage and performance. The **AspNetCompatabilityRequirements** attribute indicates if a WCF service can be run in compatibility mode. All operations are wrapped in a try/catch block, and when exceptions are caught they are added the the response object and gracefully returned to the client. The business logic of services is abstracted into smaller libraries that are invoked with Dependency Injection. Typically, these smaller libraries are passed primitive values, but that is not always the case. Smaller libraries can return both primitive and "object" types.
 
+####Request/Response
+ParameterTypes and ReturnTypes follow a Request/Response pattern. The **RequestResponse.cs** file hold all datacontracts used by the services in each system area. Classes in this files inherit either the **RequestMessageBase** class or the **ResponseMessageBase** class. These classes provide system-wide function used to collect service statistics, handle errors, track service execution.
 
+####Dependency Injection
+Services consume smaller libraries through the dependency injection pattern, which abstracts library instance instantiation away from the service. **Ninject** is used for dependency injection. Typically, smaller libraries use the constructor injection pattern, but can use other forms of dependency injection if the need should arise. 
+
+The following is a sample library that will be injected into a service:
+```
+using <whatever liraries are used/>
+
+namespace com.area.Utility
+{
+    public interface ISampleLibrary
+    {
+        int GetSampleValue(int requestValue);
+    }
+
+    public SampleLibrary : ISampleLibrary
+    {
+        private IOtherLibrary = _otherLibrary;
+        public SampleLibrary(IOtherLIbrary otherLibrary)
+        {
+            this._otherLibrary = otherLibrary;
+        }
+        
+        int GetSampleValue(int requestValue)
+        {
+             return (int)Math.Random();
+             //return otherLibrary.GetValue(requestValue);
+        }
+    }
+}
+```
+
+The **DIFactory** static class is used to inject a library onto a service. Libraries are grouped into **modules,** then loaded into a **kernel** that is used throughout the entire Services project. The following is an example of binding a service implementation to an interface in DIFactory:
+```
+_kernel.Bind<com.area.Utility.ISampleLibrary>().To<com.area.Utility.SampleLibrary>();
+```
+This binding instructs the _kernel (which can be considered DIFactory) to return an instance of the **SampleLibrary** class whenever it is asked to resolve the **ISampleLibrary** type.
