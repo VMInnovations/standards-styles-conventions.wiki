@@ -7,5 +7,6 @@ Services are added as routes to the RoutesCollection (Global.asax) of a web-appl
 The following is an example of how Services are registered in the system:
 
 ```
-routes.Add(new ServiceRoute("Desired/Service/Path/DesiredServiceName", new WebServiceHostFactory(), typeof(new.service.Type)));
+routes.Add(new ServiceRoute("Desired/Service/Path/DesiredServiceName", 
+new WebServiceHostFactory(), typeof(new.service.Type)));
 ```
