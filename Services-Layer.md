@@ -1,4 +1,4 @@
-#Services Overview
+#Services
 Different pieces of business logic that operate on similar parts of the system are grouped together into services. Each service should encapsulate specific functionality and be flexible enough to be used independently as well as in conjunction with other services. The size of each service is subjective - some will small, others will be large.
 
 ##Endpoints
