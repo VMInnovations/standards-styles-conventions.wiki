@@ -19,14 +19,17 @@ Services are grouped together logically in folders. The folder structure mimics 
 │   │   ├── MoreFocusedSystemArea/
 │   │   │   ├── IService.cs
 │   │   │   ├── ServiceImpl.svc.cs
+|   |   ├── RequestResponse.cs
 ```
 
 ###Service Organization
-Each service is built following a loose set of guidelines to increase code readability and allow for system wide reporting statistics. Each service is made up of an interface and an implementation of the interface. The following is sample interface:
+Each service is built following a loose set of guidelines to increase code readability and allow for system wide reporting statistics. Each service is made up of an interface and an implementation of the interface. 
+####Service Interface
+The following is sample interface:
 ```
 using <whatever libraries need to be used />
 
-namespace com.area.Sample
+namespace area.sample
 {
     [ServiceContract]
     public interface ISampleService
@@ -37,5 +40,40 @@ namespace com.area.Sample
          GetSampleDataResponse GetSampleData(GetSampleDataRequest request);
     }
 }
-
 ```
+The **ServiceContract** attribute defines a class as a WCF service contract. The **OperationContract** attribute indicates that a method is a part of a WCF service. The **WebInvoke** attribute indicates that an operation can be invoked through the WCF REST programming model.
+
+####Service Implementation
+Service implementations implement a prescribed interface. The following is a sample service implementation:
+```
+using <whatever libraries need to be used/>
+
+namespace area.sample
+{
+    [ServiceParameterTracer]
+    [AspNetCompatibilityRequirements(RequirementsMode = AspNetCompatibilityRequirementsMode.Allowed)]
+    public class SampleService: ISampleService
+    {
+        public GetSampleDataResponse GetSampleData(GetSampleDataRequest request)
+        {
+            var response = new GetSampleDataResponse();
+            response.TransactionID = request.RequestTransactionID;
+
+            try
+            {
+                var innerUtility = DIFactory.Resolve<com.area.Utility>();
+                response.Primitive = innerUtility.GetSampleData(request.Primitive, request.Object);
+                response.Object = innerUtility.GetMoreSampleData(request.Primitive, request.Object);
+            }
+            catch (Exception e)
+            {
+                response.AddErrorMessage(e, true);
+            }
+
+            return response;
+        }        
+    }
+}
+```
+
+
