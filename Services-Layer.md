@@ -32,8 +32,9 @@ namespace com.area.Sample
     public interface ISampleService
     {
         [OperationContract]
-        [WebInvoke(BodyStyle = WebMessageBodyStyle.Wrapped, Method = "POST", ResponseFormat = WebMessageFormat.Json)]
-        GetSampleDataResponse GetSampleData(GetSampleDataRequest request);
+        [WebInvoke(BodyStyle = WebMessageBodyStyle.Wrapped, 
+            Method = "POST", ResponseFormat = WebMessageFormat.Json)]
+         GetSampleDataResponse GetSampleData(GetSampleDataRequest request);
     }
 }
 
