@@ -9,7 +9,7 @@ This is a wiki describing many of our coding standards, styles and conventions. 
 ## Usage
 This repository is primarily for reference.  It is a description of how we like our code to look and how we go about building our solutions.  Throughout this wiki you will see reference to snippets and templates for Visual Studios we use in our development.  To install these snippets simply:
 
-1. Cone the repository `git clone https://github.com/VMInnovations/standards-styles-conventions`
+1. Clone the repository `git clone https://github.com/VMInnovations/standards-styles-conventions`
 2. Open the Code Snippet Manager under _Tools > Code Snippet Manager..._ (Ctrl+K, Ctrl+B)
 ![Code Snippet Manager](http://i.imgur.com/Vn2diBE.png)
 3. Select _Import_ and navigate to the snippets folder of the git repo you cloned in step 1 and select the snippets you want.
